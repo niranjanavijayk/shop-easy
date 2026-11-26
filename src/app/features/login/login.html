@@ -1,0 +1,79 @@
+<div class="login">
+  <section class="login__hero">
+    <p class="login__brand">ShopEasy</p>
+    <h1 class="login__headline">New Season Collection</h1>
+    <p class="login__tagline">Explore the latest fashion. Sign in to view and manage products.</p>
+    <p class="login__credit">Project by Niranjana Vijay</p>
+  </section>
+
+  <section class="login__panel">
+    <form class="form login__form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <h2 class="form__title">Welcome back</h2>
+      <p class="form__lead">Sign in to your account</p>
+
+      @if (reason() === 'expired') {
+        <p class="form__notice" role="status">Your session has ended. Please sign in again.</p>
+      }
+
+      <div class="form__field">
+        <label class="form__label" for="username">Username</label>
+        <input
+          class="form__control"
+          [class.form__control--invalid]="showError('username')"
+          id="username"
+          type="text"
+          autocomplete="username"
+          formControlName="username"
+          data-testid="login-username"
+        />
+        @if (showError('username')) {
+          <p class="form__error">Username is required</p>
+        }
+      </div>
+
+      <div class="form__field">
+        <label class="form__label" for="password">Password</label>
+        <div class="form__password">
+          <input
+            class="form__control"
+            [class.form__control--invalid]="showError('password')"
+            id="password"
+            [type]="showPassword() ? 'text' : 'password'"
+            autocomplete="current-password"
+            formControlName="password"
+            data-testid="login-password"
+          />
+          <button
+            type="button"
+            class="form__toggle"
+            [attr.aria-label]="showPassword() ? 'Hide password' : 'Show password'"
+            (click)="togglePassword()"
+          >
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z" />
+              <circle cx="12" cy="12" r="3" />
+              @if (showPassword()) {
+                <path d="M4 4l16 16" />
+              }
+            </svg>
+          </button>
+        </div>
+        @if (showError('password')) {
+          <p class="form__error">Password is required</p>
+        }
+      </div>
+
+      <button type="submit" class="button button--block" [disabled]="submitting()" data-testid="login-submit">
+        {{ submitting() ? 'Signing in…' : 'Sign in' }}
+      </button>
+
+      @if (errorMessage()) {
+        <p class="form__error form__error--summary" role="alert" data-testid="login-error">
+          {{ errorMessage() }}
+        </p>
+      }
+
+      <p class="form__hint">DummyJSON test account: <strong>emilys</strong> / <strong>emilyspass</strong></p>
+    </form>
+  </section>
+</div>
