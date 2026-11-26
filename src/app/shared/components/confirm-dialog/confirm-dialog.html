@@ -1,0 +1,19 @@
+<dialog #dialog class="dialog" aria-labelledby="dialog-title" (cancel)="onEscape($event)">
+  @if (confirm.request(); as request) {
+    <h2 class="dialog__title" id="dialog-title">{{ request.title }}</h2>
+    <p class="dialog__message">{{ request.message }}</p>
+    <div class="dialog__actions">
+      <button type="button" class="button button--outline" (click)="confirm.respond(false)">
+        Cancel
+      </button>
+      <button
+        type="button"
+        class="button button--danger"
+        data-testid="confirm-accept"
+        (click)="confirm.respond(true)"
+      >
+        {{ request.acceptLabel }}
+      </button>
+    </div>
+  }
+</dialog>

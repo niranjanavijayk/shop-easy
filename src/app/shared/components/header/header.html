@@ -1,0 +1,24 @@
+<header class="header">
+  <p class="header__announcement">New Season Collection &middot; New arrivals in womenswear and menswear</p>
+
+  <div class="header__bar">
+    <a class="header__brand" routerLink="/products">ShopEasy</a>
+
+    <nav class="header__nav" aria-label="Main">
+      <a class="header__link" routerLink="/products">Shop all</a>
+      <a class="header__link" routerLink="/products" [queryParams]="{ category: 'womens-dresses' }">Dresses</a>
+      <a class="header__link" routerLink="/products" [queryParams]="{ category: 'womens-bags' }">Bags</a>
+      <a class="header__link" routerLink="/products" [queryParams]="{ category: 'womens-shoes' }">Shoes</a>
+      <a class="header__link" routerLink="/products" [queryParams]="{ category: 'mens-shirts' }">Men</a>
+      <a class="header__link" routerLink="/status-lab" routerLinkActive="header__link--active">Status lab</a>
+    </nav>
+
+    <div class="header__account">
+      @if (user(); as current) {
+        <img class="header__avatar" [src]="current.image" alt="" width="32" height="32" />
+        <span class="header__user" data-testid="user-name">{{ current.firstName }} {{ current.lastName }}</span>
+      }
+      <button type="button" class="header__logout" data-testid="logout" (click)="logout()">Logout</button>
+    </div>
+  </div>
+</header>
