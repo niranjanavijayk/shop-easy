@@ -6,6 +6,7 @@ Task: *HTTP & API Integration*, one-day frontend assignment.
 
 ## Contents
 
+- [Demo](#demo)
 - [Tech stack](#tech-stack)
 - [Getting started](#getting-started)
 - [Screenshots](#screenshots)
@@ -16,6 +17,14 @@ Task: *HTTP & API Integration*, one-day frontend assignment.
 - [Testing](#testing)
 - [Design decisions and limitations](#design-decisions-and-limitations)
 - [What I would do differently](#what-i-would-do-differently)
+
+
+## Demo
+
+- **Demo video** (silent, with on-screen captions and a live request log): [Watch the demo](https://drive.google.com/file/d/16MZ56wyBG22eW4Dv0xVCwO63qKlV4eds/view?usp=sharing)
+- **Repository:** https://github.com/niranjanavijayk/shop-easy
+
+The video walks through: login (wrong and correct password), paging, debounced search, category filter, product detail, the 404 page, add / edit / delete, the API status lab (200, 201, 400, 401, 403, 404, 500 and 0), the route guard, and logout.
 
 ## Tech stack
 
