@@ -1,0 +1,33 @@
+<section class="lab container">
+  <h1 class="lab__title">API status lab</h1>
+  <p class="lab__lead">
+    Send a real request for each status code from the session and watch how the app reacts. Keep the
+    Network tab open.
+  </p>
+
+  <ul class="lab__grid">
+    @for (probe of statusService.probes; track probe.code) {
+      <li class="probe">
+        <p class="probe__code">{{ probe.code }}</p>
+        <h2 class="probe__label">{{ probe.label }}</h2>
+        <p class="probe__quote">&ldquo;{{ probe.meaning }}&rdquo;</p>
+        <p class="probe__action">{{ probe.uiAction }}</p>
+        <code class="probe__url">{{ probe.method }} {{ probe.url }}</code>
+        <button
+          type="button"
+          class="button button--outline"
+          [attr.data-testid]="'probe-' + probe.code"
+          [disabled]="running() !== null"
+          (click)="run(probe)"
+        >
+          {{ running() === probe.code ? 'Sending…' : 'Send request' }}
+        </button>
+        @if (results().get(probe.code); as result) {
+          <p class="probe__result" [class.probe__result--unexpected]="!result.passed" role="status">
+            Received {{ result.receivedStatus }}. {{ result.message }}
+          </p>
+        }
+      </li>
+    }
+  </ul>
+</section>
