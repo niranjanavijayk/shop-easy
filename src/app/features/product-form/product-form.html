@@ -1,0 +1,84 @@
+<section class="editor container">
+  <a class="detail__back" routerLink="/products">&larr; Back to shop</a>
+
+  @if (isLoading()) {
+    <div class="skeleton skeleton--form" aria-busy="true" aria-label="Loading form"></div>
+  } @else if (isNotFound()) {
+    <app-state-message code="404" heading="Product not found" text="There is nothing to edit here." [isError]="true">
+      <a class="button" routerLink="/products">Back to shop</a>
+    </app-state-message>
+  } @else if (loadError()) {
+    <app-state-message heading="We could not load this product" [text]="loadError()" [isError]="true">
+      <button type="button" class="button" (click)="retry()">Try again</button>
+    </app-state-message>
+  } @else {
+    <form class="form editor__form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <h1 class="form__title">{{ isEdit() ? 'Edit product' : 'Add a product' }}</h1>
+      <p class="form__lead">Fields marked * are required.</p>
+
+      <div class="form__field">
+        <label class="form__label" for="title">Title *</label>
+        <input class="form__control" [class.form__control--invalid]="showError('title')" id="title" type="text" formControlName="title" data-testid="form-title" />
+        @if (showError('title')) {
+          <p class="form__error">Title is required</p>
+        }
+      </div>
+
+      <div class="form__row">
+        <div class="form__field">
+          <label class="form__label" for="price">Price (USD) *</label>
+          <input class="form__control" [class.form__control--invalid]="showError('price')" id="price" type="number" step="0.01" formControlName="price" data-testid="form-price" />
+          @if (showError('price')) {
+            <p class="form__error">
+              {{ form.controls.price.hasError('required') ? 'Price is required' : 'Price must be greater than 0' }}
+            </p>
+          }
+        </div>
+
+        <div class="form__field">
+          <label class="form__label" for="category">Category *</label>
+          <select class="form__control" [class.form__control--invalid]="showError('category')" id="category" formControlName="category" data-testid="form-category">
+            <option value="">{{ categories() === undefined ? 'Loading…' : 'Choose a category' }}</option>
+            @for (category of categories() ?? []; track category.slug) {
+              <option [value]="category.slug">{{ category.name }}</option>
+            }
+          </select>
+          @if (categories() === null) {
+            <p class="form__error">
+              Categories could not be loaded.
+              <button type="button" class="link-button" (click)="retryCategories()">Retry</button>
+            </p>
+          } @else if (showError('category')) {
+            <p class="form__error">Category is required</p>
+          }
+        </div>
+      </div>
+
+      <div class="form__field">
+        <label class="form__label" for="description">Description</label>
+        <textarea class="form__control" id="description" rows="5" formControlName="description" data-testid="form-description"></textarea>
+      </div>
+
+      <div class="form__field">
+        <label class="form__label" for="imageUrl">Image URL (optional)</label>
+        <input class="form__control" [class.form__control--invalid]="showError('imageUrl')" id="imageUrl" type="url" formControlName="imageUrl" placeholder="https://..." />
+        @if (showError('imageUrl')) {
+          <p class="form__error">Enter a link starting with http:// or https://</p>
+        } @else if (isEdit()) {
+          <p>Leave empty to keep the current image.</p>
+        }
+      </div>
+
+      @if (saveError()) {
+        <p class="form__error form__error--summary" role="alert">{{ saveError() }}</p>
+      }
+
+      <div class="form__actions">
+        <a class="button button--outline" routerLink="/products">Cancel</a>
+        <button type="submit" class="button" [disabled]="saving()" data-testid="form-submit">
+          {{ saving() ? 'Saving…' : isEdit() ? 'Save changes' : 'Add product' }}
+        </button>
+      </div>
+    </form>
+  }
+</section>
