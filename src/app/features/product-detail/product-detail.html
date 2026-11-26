@@ -1,0 +1,139 @@
+<section class="detail container">
+  <a class="detail__back" routerLink="/products" [queryParams]="listState.params">&larr; Back to shop</a>
+
+  @if (isLoading()) {
+    <div class="detail__layout" aria-busy="true" aria-label="Loading product">
+      <div class="skeleton skeleton--image"></div>
+      <div class="skeleton skeleton--text"></div>
+    </div>
+  } @else if (isNotFound()) {
+    <div data-testid="not-found">
+      <app-state-message code="404" heading="Product not found" text="This piece is not in our collection." [isError]="true">
+        <a class="button" routerLink="/products">Back to shop</a>
+      </app-state-message>
+    </div>
+  } @else if (errorMessage()) {
+    <app-state-message heading="We could not load this product" [text]="errorMessage()" [isError]="true">
+      <button type="button" class="button" (click)="retry()">Try again</button>
+    </app-state-message>
+  } @else {
+    @if (product(); as item) {
+      <div class="detail__layout">
+        <div class="gallery">
+          <div class="gallery__stage">
+            @if (selectedImage()) {
+              <img class="gallery__image" [src]="selectedImage()" [alt]="item.title" />
+            } @else {
+              <span class="gallery__placeholder">No image yet</span>
+            }
+          </div>
+          @if (gallery().length > 1) {
+            <div class="gallery__thumbs">
+              @for (image of gallery(); track image; let index = $index) {
+                <button
+                  type="button"
+                  class="gallery__thumb"
+                  [class.gallery__thumb--active]="image === selectedImage()"
+                  [attr.aria-label]="'Show image ' + (index + 1)"
+                  (click)="selectedImage.set(image)"
+                >
+                  <img [src]="image" alt="" />
+                </button>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="detail__info">
+          <p class="detail__category">{{ category() }}</p>
+          <h1 class="detail__title">{{ item.title }}</h1>
+          <app-star-rating [rating]="item.rating" />
+          <p class="detail__price">{{ item.price | currency: 'USD' }}</p>
+
+          <dl class="detail__facts">
+            <dt>Brand</dt>
+            <dd>{{ item.brand || 'Not specified' }}</dd>
+            <dt>Stock</dt>
+            <dd>{{ item.stock ?? 'Not specified' }}</dd>
+            <dt>Category</dt>
+            <dd>{{ category() }}</dd>
+            @if (item.availabilityStatus) {
+              <dt>Availability</dt>
+              <dd>{{ item.availabilityStatus }}</dd>
+            }
+          </dl>
+
+          <div class="detail__actions">
+            <a class="button" [routerLink]="['/products', item.id, 'edit']">Edit product</a>
+            <button
+              type="button"
+              class="button button--outline"
+              [disabled]="actions.deletingId() === item.id"
+              (click)="remove(item)"
+            >
+              {{ actions.deletingId() === item.id ? 'Deleting…' : 'Delete' }}
+            </button>
+          </div>
+
+          <form class="quick-price" [formGroup]="priceForm" (ngSubmit)="savePrice(item)">
+            <label class="quick-price__label" for="quick-price">Quick price update (PATCH)</label>
+            <div class="quick-price__row">
+              <input class="form__control" id="quick-price" type="number" step="0.01" min="0.01" formControlName="price" placeholder="New price" />
+              <button type="submit" class="button button--outline" [disabled]="savingPrice()">
+                {{ savingPrice() ? 'Saving…' : 'Update' }}
+              </button>
+            </div>
+            @if (priceForm.controls.price.invalid && priceForm.controls.price.touched) {
+              <p class="form__error">Enter a price greater than 0</p>
+            }
+          </form>
+
+          <div class="tabs">
+            <div class="tabs__list">
+              @for (entry of tabs; track entry.key) {
+                <button
+                  type="button"
+                  class="tabs__button"
+                  [class.tabs__button--active]="tab() === entry.key"
+                  [attr.aria-pressed]="tab() === entry.key"
+                  (click)="tab.set(entry.key)"
+                >
+                  {{ entry.label }}
+                </button>
+              }
+            </div>
+            <div class="tabs__panel">
+              @switch (tab()) {
+                @case ('description') {
+                  <p>{{ item.description || 'No description yet.' }}</p>
+                }
+                @case ('delivery') {
+                  <p>{{ item.shippingInformation || 'Delivery details are not available.' }}</p>
+                }
+                @case ('returns') {
+                  <p>{{ item.returnPolicy || 'Return policy is not available.' }}</p>
+                  <p>{{ item.warrantyInformation }}</p>
+                }
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+
+      @if (item.reviews?.length) {
+        <section class="reviews">
+          <h2 class="reviews__title">Customer reviews</h2>
+          <ul class="reviews__list">
+            @for (review of item.reviews; track $index) {
+              <li class="reviews__item">
+                <app-star-rating [rating]="review.rating" />
+                <p class="reviews__comment">{{ review.comment }}</p>
+                <p class="reviews__author">{{ review.reviewerName }} &middot; {{ review.date | date: 'mediumDate' }}</p>
+              </li>
+            }
+          </ul>
+        </section>
+      }
+    }
+  }
+</section>

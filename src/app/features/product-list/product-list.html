@@ -1,0 +1,118 @@
+@if (showHero()) {
+  <section class="hero">
+    <div class="hero__content">
+      <p class="hero__eyebrow">ShopEasy presents</p>
+      <h1 class="hero__title">New Season Collection</h1>
+      <p class="hero__text">Explore the latest dresses, bags and shirts.</p>
+      <a class="button button--light" routerLink="/products" [queryParams]="{ category: 'womens-dresses' }">
+        Shop dresses
+      </a>
+    </div>
+    <ul class="hero__lookbook">
+      @for (item of lookbook(); track item.slug) {
+        <li class="hero__tile">
+          <a class="hero__tile-link" routerLink="/products" [queryParams]="{ category: item.slug }">
+            @if (item.image) {
+              <img class="hero__image" [src]="item.image" [alt]="item.label" />
+            }
+            <span class="hero__label">{{ item.label }}</span>
+          </a>
+        </li>
+      }
+    </ul>
+  </section>
+}
+
+<section class="catalogue container">
+  <header class="catalogue__header">
+    <h2 class="catalogue__title">{{ heading() }}</h2>
+    <a class="button" routerLink="/products/new" data-testid="add-product">Add product</a>
+  </header>
+
+  <div class="toolbar">
+    <label class="toolbar__field toolbar__field--grow">
+      <span class="toolbar__label">Search</span>
+      <input
+        class="form__control"
+        type="search"
+        placeholder="Search dresses, shirts, bags…"
+        [formControl]="searchControl"
+        data-testid="search-input"
+      />
+    </label>
+
+    <label class="toolbar__field">
+      <span class="toolbar__label">Category</span>
+      <select class="form__control" #categorySelect (change)="selectCategory(categorySelect.value)" data-testid="category-select">
+        <option value="" [selected]="!query().category">All categories</option>
+        @if (categories(); as list) {
+          @for (category of list; track category.slug) {
+            <option [value]="category.slug" [selected]="category.slug === query().category">
+              {{ category.name }}
+            </option>
+          }
+        } @else {
+          <option disabled>{{ categories() === null ? 'Categories unavailable' : 'Loading categories…' }}</option>
+        }
+      </select>
+    </label>
+
+    <label class="toolbar__field">
+      <span class="toolbar__label">Sort by</span>
+      <select class="form__control" #sortSelect (change)="selectSort(sortSelect.value)">
+        @for (option of sortOptions; track option.key) {
+          <option [value]="option.key" [selected]="option.key === query().sort">{{ option.label }}</option>
+        }
+      </select>
+    </label>
+  </div>
+
+  @if (isLoading()) {
+    <div class="catalogue__grid" aria-busy="true" aria-label="Loading products">
+      @for (item of skeletons; track item) {
+        <div class="skeleton skeleton--card"></div>
+      }
+    </div>
+  } @else if (errorMessage()) {
+    <app-state-message heading="We could not load the products" [text]="errorMessage()" [isError]="true">
+      <button type="button" class="button" (click)="retry()">Try again</button>
+    </app-state-message>
+  } @else if (products().length === 0) {
+    <app-state-message heading="No products found" text="Try a different search or category.">
+      <button type="button" class="button button--outline" (click)="clearFilters()">Clear filters</button>
+    </app-state-message>
+  } @else {
+    <p class="catalogue__count">{{ total() }} products</p>
+    <div class="catalogue__grid">
+      @for (product of products(); track product.id) {
+        <app-product-card
+          [product]="product"
+          [deleting]="actions.deletingId() === product.id"
+          (remove)="remove($event)"
+        />
+      }
+    </div>
+
+    <nav class="pager" aria-label="Pagination">
+      <button
+        type="button"
+        class="button button--outline"
+        data-testid="pager-prev"
+        [disabled]="query().page <= 1"
+        (click)="goToPage(query().page - 1)"
+      >
+        Previous
+      </button>
+      <span class="pager__label" data-testid="pager-label">Page {{ query().page }} of {{ totalPages() }}</span>
+      <button
+        type="button"
+        class="button button--outline"
+        data-testid="pager-next"
+        [disabled]="query().page >= totalPages()"
+        (click)="goToPage(query().page + 1)"
+      >
+        Next
+      </button>
+    </nav>
+  }
+</section>
