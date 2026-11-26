@@ -1,0 +1,52 @@
+@use '../abstracts' as *;
+
+.button {
+  @include eyebrow;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.65rem 1.6rem;
+  border: 1px solid $color-ink;
+  border-radius: $radius;
+  background: $color-ink;
+  color: $color-white;
+  transition: background $transition, color $transition, border-color $transition;
+
+  &:hover:not(:disabled) {
+    background: $color-olive-dark;
+    border-color: $color-olive-dark;
+  }
+
+  &:disabled {
+    opacity: 0.45;
+  }
+
+  &--outline {
+    background: transparent;
+    color: $color-ink;
+
+    &:hover:not(:disabled) {
+      color: $color-white;
+    }
+  }
+
+  &--light {
+    background: $color-white;
+    border-color: $color-white;
+    color: $color-ink;
+
+    &:hover:not(:disabled) {
+      color: $color-white;
+    }
+  }
+
+  &--danger {
+    background: $color-rust;
+    border-color: $color-rust;
+  }
+
+  &--block {
+    width: 100%;
+  }
+}

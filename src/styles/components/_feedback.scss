@@ -1,0 +1,144 @@
+@use '../abstracts' as *;
+
+.loading-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 50;
+  width: 40%;
+  height: 3px;
+  background: $color-rust;
+  animation: loading-slide 1s ease-in-out infinite;
+}
+
+@keyframes loading-slide {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(260%);
+  }
+}
+
+.toasts {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  left: 1rem;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.6rem;
+  pointer-events: none;
+
+  &__item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    max-width: 420px;
+    padding: 0.85rem 1.1rem;
+    border-radius: $radius;
+    background: $color-success;
+    color: $color-white;
+    box-shadow: $shadow;
+    pointer-events: auto;
+
+    &--error {
+      background: $color-danger;
+    }
+  }
+
+  &__close {
+    border: 0;
+    background: none;
+    color: $color-white;
+    font-size: 1.3rem;
+    line-height: 1;
+  }
+}
+
+.dialog {
+  width: min(92vw, 420px);
+  padding: 2rem;
+  border: 0;
+  border-radius: $radius;
+  background: $color-ivory;
+  color: $color-text;
+  box-shadow: $shadow;
+
+  &::backdrop {
+    background: rgba(30, 32, 27, 0.55);
+  }
+
+  &__title {
+    @include display(1.8rem);
+  }
+
+  &__message {
+    margin: 0.75rem 0 1.5rem;
+  }
+
+  &__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+  }
+}
+
+.state {
+  @include flex-center;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 4rem 1rem;
+  text-align: center;
+
+  &__code {
+    @include display(5rem);
+    color: $color-olive;
+  }
+
+  &__title {
+    @include display(2rem);
+  }
+
+  &__actions {
+    margin-top: 1rem;
+  }
+}
+
+.skeleton {
+  border-radius: $radius;
+  background: linear-gradient(90deg, $color-cream 25%, $color-sand 50%, $color-cream 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+
+  &--card {
+    aspect-ratio: 3 / 5;
+  }
+
+  &--image {
+    aspect-ratio: 4 / 5;
+  }
+
+  &--text {
+    height: 320px;
+  }
+
+  &--form {
+    max-width: 640px;
+    height: 480px;
+    margin: 2rem auto;
+  }
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+
+  to {
+    background-position: -200% 0;
+  }
+}

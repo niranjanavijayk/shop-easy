@@ -1,0 +1,117 @@
+@use '../abstracts' as *;
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+
+  &__title {
+    @include display(2.4rem);
+  }
+
+  &__lead {
+    margin-top: -0.9rem;
+    color: $color-muted;
+  }
+
+  &__row {
+    display: grid;
+    gap: 1.15rem;
+
+    @include from-tablet {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  &__field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    min-width: 0;
+  }
+
+  &__label {
+    @include eyebrow;
+    color: $color-ink;
+  }
+
+  &__control {
+    width: 100%;
+    min-height: 46px;
+    padding: 0.6rem 0.85rem;
+    border: 1px solid $color-line;
+    border-radius: $radius;
+    background: $color-white;
+    transition: border-color $transition;
+
+    &:focus {
+      outline: none;
+      border-color: $color-olive;
+      box-shadow: 0 0 0 3px rgba($color-olive, 0.18);
+    }
+
+    &--invalid {
+      border-color: $color-danger;
+    }
+  }
+
+  &__password {
+    position: relative;
+
+    .form__control {
+      padding-right: 3.2rem;
+    }
+
+    // Hide the built-in Edge icon so only one eye is shown.
+    input::-ms-reveal {
+      display: none;
+    }
+  }
+
+  &__toggle {
+    @include flex-center;
+    @include focus-ring;
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 3rem;
+    border: 0;
+    background: transparent;
+    color: $color-muted;
+
+    &:hover {
+      color: $color-ink;
+    }
+  }
+
+  &__error {
+    font-size: 0.85rem;
+    color: $color-danger;
+
+    &--summary {
+      padding: 0.7rem 0.9rem;
+      border-left: 3px solid $color-danger;
+      background: rgba($color-danger, 0.07);
+    }
+  }
+
+  &__notice {
+    padding: 0.7rem 0.9rem;
+    border-left: 3px solid $color-olive;
+    background: $color-cream;
+  }
+
+  &__hint {
+    font-size: 0.85rem;
+    color: $color-muted;
+    text-align: center;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.75rem;
+  }
+}

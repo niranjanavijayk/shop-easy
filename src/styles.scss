@@ -1,1 +1,11 @@
-/* You can add global styles to this file, and also import other style files */
+// Global theme. Partials follow BEM: block, block__element, block--modifier.
+@use 'styles/base/base';
+@use 'styles/components/button';
+@use 'styles/components/form';
+@use 'styles/components/header';
+@use 'styles/components/feedback';
+@use 'styles/components/product-card';
+@use 'styles/pages/login';
+@use 'styles/pages/catalogue';
+@use 'styles/pages/detail';
+@use 'styles/pages/lab';

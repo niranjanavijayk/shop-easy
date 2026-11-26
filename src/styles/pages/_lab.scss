@@ -1,0 +1,69 @@
+@use '../abstracts' as *;
+
+.lab {
+  &__title {
+    @include display(2.6rem);
+  }
+
+  &__lead {
+    margin: 0.5rem 0 2rem;
+  }
+
+  &__grid {
+    display: grid;
+    gap: 1.25rem;
+
+    @include from-tablet {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include from-desktop {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+}
+
+.probe {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.5rem;
+  background: $color-white;
+  border: 1px solid $color-line;
+
+  &__code {
+    @include display(3rem);
+    color: $color-olive;
+  }
+
+  &__label {
+    @include eyebrow;
+    color: $color-ink;
+  }
+
+  &__quote {
+    @include display(1.2rem);
+    font-style: italic;
+  }
+
+  &__url {
+    font-size: 0.75rem;
+    color: $color-muted;
+    overflow-wrap: anywhere;
+  }
+
+  .button {
+    margin-top: auto;
+  }
+
+  &__result {
+    padding: 0.6rem 0.75rem;
+    border-left: 3px solid $color-success;
+    background: $color-cream;
+    font-size: 0.9rem;
+
+    &--unexpected {
+      border-color: $color-danger;
+    }
+  }
+}

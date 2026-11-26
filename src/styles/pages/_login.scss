@@ -1,0 +1,54 @@
+@use '../abstracts' as *;
+
+.login {
+  display: grid;
+  min-height: 100vh;
+
+  @include from-laptop {
+    grid-template-columns: 1.15fr 1fr;
+  }
+
+  &__hero {
+    @include flex-center;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 3rem 1.5rem;
+    background:
+      radial-gradient(circle at 20% 15%, rgba($color-olive, 0.55), transparent 55%),
+      radial-gradient(circle at 85% 90%, rgba($color-rust, 0.45), transparent 50%),
+      $color-ink;
+    color: $color-cream;
+    text-align: center;
+  }
+
+  &__brand {
+    @include eyebrow;
+    padding: 0.5rem 1.2rem;
+    background: $color-olive;
+  }
+
+  &__headline {
+    @include display(clamp(2.6rem, 6vw, 4.8rem));
+    color: $color-white;
+  }
+
+  &__tagline {
+    max-width: 34ch;
+  }
+
+  &__credit {
+    @include eyebrow;
+    margin-top: 1rem;
+    opacity: 0.8;
+  }
+
+  &__panel {
+    @include flex-center;
+    padding: 3rem 1.5rem;
+  }
+
+  &__form {
+    width: 100%;
+    max-width: 380px;
+  }
+}

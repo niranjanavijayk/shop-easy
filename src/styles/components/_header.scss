@@ -1,0 +1,96 @@
+@use '../abstracts' as *;
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: $color-ivory;
+  border-bottom: 1px solid $color-line;
+
+  &__announcement {
+    @include eyebrow;
+    padding: 0.45rem 1rem;
+    background: $color-olive;
+    color: $color-white;
+    text-align: center;
+  }
+
+  &__bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+    max-width: $container-width;
+    margin: 0 auto;
+    padding: 0.8rem 1rem;
+
+    @include from-laptop {
+      flex-wrap: nowrap;
+      padding: 1rem 2.5rem;
+    }
+  }
+
+  &__brand {
+    @include display(1.9rem);
+  }
+
+  &__nav {
+    order: 3;
+    display: flex;
+    gap: 1.5rem;
+    width: 100%;
+    overflow-x: auto;
+
+    @include from-laptop {
+      order: 0;
+      width: auto;
+    }
+  }
+
+  &__link {
+    @include eyebrow;
+    padding: 0.35rem 0;
+    border-bottom: 1px solid transparent;
+    white-space: nowrap;
+    transition: border-color $transition;
+
+    &:hover,
+    &--active {
+      border-color: $color-ink;
+    }
+  }
+
+  &__account {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  &__avatar {
+    border-radius: 50%;
+    background: $color-cream;
+  }
+
+  &__user {
+    display: none;
+    font-weight: 400;
+    color: $color-ink;
+
+    @include from-tablet {
+      display: inline;
+    }
+  }
+
+  &__logout {
+    @include eyebrow;
+    padding: 0.5rem 0.9rem;
+    border: 1px solid $color-line;
+    border-radius: $radius;
+    background: $color-white;
+
+    &:hover {
+      border-color: $color-ink;
+    }
+  }
+}

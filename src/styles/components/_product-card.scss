@@ -1,0 +1,141 @@
+@use '../abstracts' as *;
+
+.stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+
+  &__track {
+    position: relative;
+    display: inline-block;
+    color: $color-line;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+  }
+
+  &__fill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    overflow: hidden;
+    color: $color-ink;
+  }
+
+  &__value,
+  &--empty {
+    color: $color-muted;
+  }
+}
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: $color-white;
+  border: 1px solid transparent;
+  transition: box-shadow $transition, border-color $transition;
+
+  &:hover {
+    border-color: $color-line;
+    box-shadow: $shadow;
+  }
+
+  &--busy {
+    opacity: 0.5;
+  }
+
+  &__media {
+    @include flex-center;
+    position: relative;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background: $color-cream;
+  }
+
+  &__image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform 0.5s ease;
+  }
+
+  &:hover &__image {
+    transform: scale(1.05);
+  }
+
+  &__placeholder {
+    @include display(1.5rem);
+    color: $color-muted;
+  }
+
+  &__view {
+    @include eyebrow;
+    position: absolute;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    left: 0.75rem;
+    padding: 0.65rem;
+    background: $color-ink;
+    color: $color-white;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity $transition, transform $transition;
+  }
+
+  &:hover &__view,
+  &__media:focus-visible &__view {
+    opacity: 1;
+    transform: none;
+  }
+
+  &__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.9rem 0.6rem;
+    text-align: center;
+  }
+
+  &__category {
+    @include eyebrow;
+    font-size: 0.62rem;
+    color: $color-muted;
+  }
+
+  &__title {
+    @include display(1.2rem);
+  }
+
+  &__price {
+    font-weight: 500;
+    color: $color-ink;
+  }
+
+  &__actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: auto;
+    padding-top: 0.6rem;
+  }
+
+  &__action {
+    @include eyebrow;
+    font-size: 0.65rem;
+    padding: 0.4rem 0.85rem;
+    border: 1px solid $color-line;
+    border-radius: $radius;
+    background: transparent;
+
+    &:hover:not(:disabled) {
+      border-color: $color-ink;
+    }
+
+    &--danger {
+      color: $color-danger;
+    }
+  }
+}
